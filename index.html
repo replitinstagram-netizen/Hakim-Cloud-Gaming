@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hakim Cloud Gaming</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top" id="top" hidden>
+  <a class="logo" href="#">Hakim<span>Cloud</span></a>
+  <nav><button data-go="lib">Oyunlar</button><button data-go="plans">Planlar</button></nav>
+  <span class="who" id="who"></span>
+  <button class="btn ghost sm" id="outBtn">Çıkış yap</button>
+</header>
+<main>
+<section id="v-auth" class="view auth">
+  <div class="brand">
+    <div class="logo big">Hakim<span>Cloud</span></div>
+    <h1>Oyunlar bulutta, ekran cebinde.</h1>
+    <p>İndirme yok, bekleme yok. Hesabını aç, planını seç, oynamaya başla.</p>
+  </div>
+  <div class="box">
+    <div class="tabs"><button id="tLogin" aria-pressed="true">Giriş yap</button><button id="tReg" aria-pressed="false">Kayıt ol</button></div>
+    <label>E-posta<input id="aMail" type="email" autocomplete="email" placeholder="ornek@mail.com"></label>
+    <label>Şifre<input id="aPass" type="password" autocomplete="current-password" placeholder="En az 8 karakter"></label>
+    <p class="err" id="aErr" role="alert"></p>
+    <button class="btn full" id="aGo">Giriş yap</button>
+    <div class="or"><span>veya</span></div>
+    <div id="gBtn"></div>
+    <p class="note" id="gNote"></p>
+    <p class="note" id="demoNote"></p>
+  </div>
+</section>
+
+<section id="v-plans" class="view wrap" hidden>
+  <h2>Planını seç</h2>
+  <div class="plan-grid">
+    <article class="plan">
+      <h3>Free</h3><p class="price">Ücretsiz</p>
+      <p class="mute">1 saat 30 dakika oyun, yaklaşık 60 ms gecikme.</p>
+      <button class="btn ghost full" id="pickFree">Free ile devam et</button>
+    </article>
+    <article class="plan pro">
+      <h3>Premium</h3><p class="price">200 TL<small> / ay</small></p>
+      <p class="mute">Sınırsız oyun, 5 ms’ye kadar düşük gecikme.</p>
+      <button class="btn full" id="pickPro">Premium’a geç</button>
+    </article>
+  </div>
+  <h3 class="sub">Free ve Premium farkları</h3>
+  <div class="scroll"><table>
+    <thead><tr><th></th><th>Free</th><th>Premium</th></tr></thead>
+    <tbody>
+      <tr><th>Fiyat</th><td>Ücretsiz</td><td>Aylık 200 TL</td></tr>
+      <tr><th>Oyun süresi</th><td>1 saat 30 dakika</td><td>Sınırsız</td></tr>
+      <tr><th>Gecikme</th><td>Yaklaşık 60 ms</td><td>5 ms’ye kadar</td></tr>
+      <tr><th>Oyun kütüphanesi</th><td>Tamamı</td><td>Tamamı</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="v-pay" class="view wrap narrow" hidden>
+  <h2>Premium ödeme</h2>
+  <div class="box">
+    <p class="mute">Aylık 200 TL</p>
+    <label>Kart üzerindeki isim<input id="cName" autocomplete="cc-name" placeholder="Ad Soyad"></label>
+    <label>Kart numarası<input id="cNum" inputmode="numeric" autocomplete="cc-number" placeholder="0000 0000 0000 0000" maxlength="19"></label>
+    <div class="row2">
+      <label>Son kullanma<input id="cExp" inputmode="numeric" autocomplete="cc-exp" placeholder="AA/YY" maxlength="5"></label>
+      <label>CVV<input id="cCvv" type="password" inputmode="numeric" autocomplete="cc-csc" placeholder="123" maxlength="4"></label>
+    </div>
+    <p class="err" id="pErr" role="alert"></p>
+    <button class="btn full" id="payGo">200 TL öde</button>
+    <button class="btn ghost full" id="payBack">Planlara dön</button>
+    <p class="note">Kart bilgilerin bu sitenin sunucusunda saklanmaz.</p>
+  </div>
+</section>
+
+<section id="v-lib" class="view wrap" hidden>
+  <div class="lib-head"><h2>Oyun kütüphanesi</h2><input id="q" type="search" placeholder="Oyun ara" aria-label="Oyun ara"></div>
+  <div class="chips" id="chips"></div>
+  <div class="grid" id="grid"></div>
+  <p class="mute" id="empty" hidden>Bu aramayla eşleşen oyun yok. Başka bir kelime dene.</p>
+</section>
+</main>
+
+<dialog id="soon">
+  <h3 id="soonT"></h3>
+  <p class="mute">Yakında açılıyor.</p>
+  <button class="btn" id="soonX">Tamam</button>
+</dialog>
+<script src="app.js"></script>
+</body>
+</html>
